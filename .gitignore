@@ -19,3 +19,20 @@ __pycache__/
 *.swp
 *.swo
 *~
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+
+# Xcode build output
+DerivedData/
+/iOS/**/build/
+*.xcresult
+*.xcarchive
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Swift Package Manager (Package.resolved is intentionally tracked)
+.build/
+.swiftpm/
