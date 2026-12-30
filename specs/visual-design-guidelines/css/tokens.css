@@ -1,0 +1,119 @@
+/* Candela design tokens. This file is the source of truth for every value.
+   The tables in index.html repeat these values, so change both together. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-latin-ext.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/EBGaramond-latin-ext.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/EBGaramond-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour and shadow, light */
+  --ground: #ffffff;
+  --surface: #f6f6f6;
+  --ink: #303030;
+  --ink-quiet: #686c78;
+  --on-ink: #ffffff;
+  --logo: #000000;
+  --hairline: #3030301f;
+  --control-line: #85888f;
+  --problem: #b8402a;
+  --on-problem: #ffffff;
+  --lilac: #c370ba;
+  --peach: #dd6c4f;
+  --coral: #ea6450;
+  --shadow-lift: 0 18px 40px -18px #00000055;
+
+  /* Type */
+  --font-serif: "EB Garamond", Garamond, Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-80: 80px;
+
+  /* Corners */
+  --radius-control: 14px;
+  --radius-photo: 18px;
+  --radius-round: 999px;
+
+  /* Sizes */
+  --size-tap: 46px;
+  --size-icon: 24px;
+  --size-pen-icon: 76px;
+
+  /* Motion */
+  --duration-draw: 700ms;
+  --duration-quick: 160ms;
+}
+
+/* Colour and shadow, dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #161616;
+    --surface: #242425;
+    --ink: #f4f4f4;
+    --ink-quiet: #a6aab5;
+    --on-ink: #1d1d1d;
+    --logo: #ffffff;
+    --hairline: #ffffff29;
+    --control-line: #7d8088;
+    --problem: #ff9d87;
+    --on-problem: #1d1d1d;
+    --lilac: #e9a6de;
+    --peach: #f59b80;
+    --coral: #ff8571;
+    --shadow-lift: 0 18px 40px -18px #000000cc;
+  }
+}
+
+/* Type styles */
+.t-display { font: 500 84px/1 var(--font-serif); letter-spacing: -0.025em; }
+.t-headline { font: 500 47px/1.04 var(--font-serif); letter-spacing: -0.025em; }
+.t-title { font: 500 37px/1.08 var(--font-serif); letter-spacing: -0.02em; }
+.t-title-small { font: 500 30px/1.12 var(--font-serif); letter-spacing: -0.015em; }
+.t-lead { font: 400 19px/1.5 var(--font-sans); }
+.t-body { font: 400 16px/1.55 var(--font-sans); }
+.t-label { font: 500 16px/1.25 var(--font-sans); }
+.t-small { font: 400 14px/1.45 var(--font-sans); }
+.t-caption { font: 400 13px/1.4 var(--font-sans); }
+.t-code { font: 400 14px/1.55 var(--font-mono); }

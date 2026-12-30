@@ -11,7 +11,7 @@ llm-assistance: Almost purely human-written. LLMs were used in this file for adm
       1. Home server admin user should be able to perform core setup within 10 minutes
       2. Home server admin user should be able to set up a second mirror (assuming they have another device) within 10 minutes
    2. **Relative technical skill constraint:** (job spec §2, item 5.1)
-      1. Non-technical relative should be able to follow the shared link and see the shared pictures within 5 minutes without assistance from the home server admin, and installing only one app
+      1. Non-technical relative should be able to follow the shared link and see the shared pictures within 5 minutes without technical assistance from the home server admin, and installing only one app. Any time waiting for the other user to confirm does not count.
    3. **Money constraint:** (job spec §2, item 5.3)
       1. Should be feasible to set up with user's existing home server, without requiring them to buy a new one.
 2. **User trade-offs:** (job spec §5)

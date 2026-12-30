@@ -76,6 +76,15 @@ llm-assistance: Almost purely human-written. LLMs were used in this file for adm
   3. To unshare, users must use NIP-09 deletion requests, which servers must honour.
   4. For a specific file, each user shared with must be a separate `kind:1070` event.
   5. Clients must use that information to display who shared that picture with you
+  6. When inviting someone who is not yet connected:
+    1. The invite flow should take precautions to not accidentally share photos with an unintended user. This comes from the user tradeoffs in J1 job spec 5.2.1 and J1 design criteria 2.1, which dictates that we must err on the side of caution, even if it comes at the cost of a few extra steps to complete the initial user connection. To meet that design criteria, the following specifications shall be observed:
+      1. An invite link shall work for one person only. It is used up once someone claims it. Opening it to visualize it does not use it up, to prevent wasting a share link and causing unneeded work on the sharer side.
+      2. Until the invite procedure is complete, the shared photos and related metadata shall not be revealed, to avoid leaving the picture exposed via a public link. To keep the shared link personally relevant to the viewer, the link shall reveal only the sharer name, a note written by the sharer, and a BlurHash of the pictures (see Spec 5.1.1)
+      3. When creating the share link, the user must be told what will and will not be shared, as to maintain transparency with the user.
+      4. Once the invited person creates the account, the app shall give them a 6-digit confirmation code, instruct the user to send it to the sharer via another messaging app, and to tell them to wait for the sharer confirmation. This is to ensure the new user is who they claim to be, since anyone can type any user name if the share link is leaked to the wrong person.
+      5. The sharer shall receive the connection request in Candela, and enter the 6-digit confirmation code mentioned above to accept it. The user should receive a short explanation of why this is done.
+      6. Limits: The sharer has 5 chances to enter the right code. The 6-digit confirmation code shall expire after 7 days. The invitation link shall expire in 14 days. The sharer can withdraw an invitation anytime before it is confirmed. Shares can be withdrawn later.
+      7. The sharer nodes shall not issue `kind:1070` sharing events or share the private data with the invited person until this procedure is complete.
 13. Implementation specs
   1. Implementation shall be done in a monorepo for all supported platforms
   2. Supported platforms are:
@@ -100,4 +109,5 @@ llm-assistance: Almost purely human-written. LLMs were used in this file for adm
 # Open questions
 
 1. How to authenticate an invited user before it has generated its own key?
-  1. Perhaps create a temporary key which the invited user can use, and then the key rotates
+  1. Perhaps create a temporary key which the invited user can use one time, and then the temporary key authenticates the invited user's generated key.
+2. In spec 12.6.1.4, how and where is the 6-digit code tracked and authenticated?

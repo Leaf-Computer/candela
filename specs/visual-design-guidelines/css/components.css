@@ -1,0 +1,445 @@
+/* Candela components. Needs tokens.css. */
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.c-pen-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pen {
+  fill: var(--ink);
+}
+.pen-problem {
+  fill: var(--problem);
+}
+.c-logo {
+  display: block;
+  height: 36px;
+  flex: none;
+  fill: var(--logo);
+}
+.c-icon {
+  display: inline-block;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  flex: none;
+  color: var(--ink);
+}
+.c-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.c-icon--problem,
+.c-photo--missing .c-icon {
+  color: var(--problem);
+}
+.c-pen-icon {
+  display: inline-block;
+  width: var(--size-pen-icon);
+  height: var(--size-pen-icon);
+}
+.c-pen-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.c-quiet {
+  color: var(--ink-quiet);
+}
+.c-problem {
+  color: var(--problem);
+}
+
+/* Headline */
+.c-headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.c-warm {
+  background: linear-gradient(95deg, var(--lilac), var(--peach) 50%, var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 .04em .12em;
+  margin: 0 -.04em -.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-contrast:more) {
+  .c-warm {
+    background: none;
+    color: var(--ink);
+  }
+}
+@media (forced-colors:active) {
+  .c-warm {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Button. Hover and press shift the fill and never fade the button, so the
+   label keeps its contrast. */
+.c-button {
+  --fill: var(--surface);
+  --shift: var(--ink);
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-tap);
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border-radius: var(--radius-control);
+  background: var(--fill);
+  color: var(--ink);
+  font: 500 16px/1.25 var(--font-sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-quick), color var(--duration-quick);
+}
+.c-button--primary {
+  --fill: var(--ink);
+  --shift: var(--ground);
+  color: var(--on-ink);
+}
+.c-button--destroy {
+  --fill: var(--problem);
+  color: var(--on-problem);
+}
+.c-button--plain {
+  --fill: transparent;
+  color: var(--ink-quiet);
+}
+.c-button--wide {
+  display: flex;
+  width: 100%;
+}
+.c-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fill), var(--shift) 10%);
+}
+.c-button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--fill), var(--shift) 20%);
+}
+.c-button--plain:is(:hover, :active):not(:disabled) {
+  color: var(--ink);
+}
+.c-button:disabled {
+  --fill: var(--surface);
+  color: var(--ink-quiet);
+  cursor: default;
+}
+:where(.c-button,.c-field input,.c-switch input,.c-photo):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Drawn places */
+.c-town {
+  margin: 0;
+}
+.c-town ul {
+  display: grid;
+  grid-template-columns: 37% 35% 28%;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.c-town--2 ul {
+  grid-template-columns: 50% 50%;
+}
+.c-town b {
+  display: block;
+  font-weight: 600;
+}
+.c-town li span {
+  color: var(--ink-quiet);
+  font-size: 13px;
+}
+.c-town li.is-silent span {
+  color: var(--problem);
+}
+.c-draw {
+  animation: c-draw var(--duration-draw) ease-out both;
+}
+@keyframes c-draw {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% -2%);
+  }
+}
+
+/* Place list */
+.c-places {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-places>li {
+  display: grid;
+  grid-template-columns: var(--size-icon) minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 14px 0;
+}
+.c-places>li+li {
+  border-top: 1px solid var(--hairline);
+}
+.c-places b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.c-places p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-quiet);
+}
+.c-places .is-bad {
+  color: var(--problem);
+}
+
+/* Photo */
+.c-photo {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.c-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c-photo--missing {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--problem);
+  padding: 10px;
+  box-sizing: border-box;
+}
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-8);
+}
+.c-grid .c-photo {
+  aspect-ratio: 1;
+}
+
+/* Row */
+.c-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  min-height: var(--size-tap);
+  box-sizing: border-box;
+}
+.c-row+.c-row {
+  border-top: 1px solid var(--hairline);
+}
+.c-row>div {
+  flex: 1;
+  min-width: 0;
+}
+.c-row b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.c-row p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+
+/* Notice */
+.c-notice {
+  display: grid;
+  grid-template-columns: var(--size-icon) minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.c-notice b {
+  display: block;
+  font-weight: 600;
+}
+.c-notice p {
+  margin: 2px 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.c-notice p:last-child {
+  margin-bottom: 0;
+}
+.c-notice .c-button {
+  --fill: var(--ink);
+  --shift: var(--ground);
+  color: var(--on-ink);
+}
+
+/* Dialog */
+.c-dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 24px 20px;
+  border-radius: var(--radius-photo);
+  background: var(--ground);
+  box-shadow: 0 0 0 1px var(--hairline), var(--shadow-lift);
+  text-align: center;
+}
+.c-dialog ul {
+  text-align: left;
+  margin: 16px 0 22px;
+  padding: 0 0 0 20px;
+}
+.c-dialog li+li {
+  margin-top: 6px;
+}
+
+/* Field, switch */
+.c-field {
+  display: block;
+}
+.c-field b,
+.c-switch b {
+  display: block;
+  font-weight: 500;
+}
+.c-field small,
+.c-switch small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+.c-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-tap);
+  margin: 8px 0;
+  padding: 10px 16px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font-sans);
+}
+.c-field input.is-path {
+  font: 400 14px/1.4 var(--font-mono);
+}
+.c-field.is-bad input {
+  border-color: var(--problem);
+}
+.c-field.is-bad small {
+  color: var(--problem);
+}
+.c-switch {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: var(--size-tap);
+  cursor: pointer;
+}
+.c-switch>span {
+  flex: 1;
+}
+.c-switch input {
+  appearance: none;
+  margin: 0;
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  border: 1.5px solid var(--control-line);
+  background: var(--ground);
+  cursor: pointer;
+  transition: background var(--duration-quick);
+}
+.c-switch input::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--control-line);
+  transition: transform var(--duration-quick);
+}
+.c-switch input:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.c-switch input:checked::before {
+  background: var(--on-ink);
+  transform: translateX(20px);
+}
+
+/* Command */
+.c-command {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: 400 14px/1.55 var(--font-mono);
+}
+.c-command code {
+  flex: 1;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.c-command .c-button {
+  --fill: var(--ground);
+}
+@media (prefers-reduced-motion:reduce) {
+  .c-draw {
+    animation: none;
+  }
+  .c-button,
+  .c-switch input,
+  .c-switch input::before {
+    transition: none;
+  }
+}
